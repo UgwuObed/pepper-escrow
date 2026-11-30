@@ -8,5 +8,5 @@
     <li><strong>Stop Date:</strong> {{ $stopDate ?? now()->format('Y-m-d H:i:s') }}</li>
 </ul>
 <p>Please contact support if you have any questions.</p>
-<p>Thank you for using Pepper Escrow.</p>
+<p>Thank you for using Peppa.</p>
 @endsection

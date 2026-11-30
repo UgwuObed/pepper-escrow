@@ -12,5 +12,5 @@
 @if ($paymentUrl ?? false)
 <p><a href="{{ $paymentUrl }}" style="display:inline-block;padding:12px 24px;background:#1a56db;color:#fff;text-decoration:none;border-radius:4px;">Make Payment</a></p>
 @endif
-<p>Thank you for using Pepper Escrow.</p>
+<p>Thank you for using Peppa.</p>
 @endsection

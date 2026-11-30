@@ -16,23 +16,23 @@
 </table>
 <p>Money moves in three stages:</p>
 <ol>
-    <li><strong>Pay and hold.</strong> You open a hold. The payer pays, by card or by bank transfer. The money is held and nobody can draw on it, including the participants.</li>
+    <li><strong>Pay and hold.</strong> You open a hold. The payer pays, by card or into the hold's own vIBAN. The money is held and nobody can draw on it, including the participants.</li>
     <li><strong>Condition met.</strong> Something happens that your rules care about. You report it, or for timers Peppa notices it.</li>
     <li><strong>Release.</strong> The matching rule decides how much to release and whose shares. Each participant is paid out to their bank, and Peppa records which rule did it and why.</li>
 </ol>
 
-<h3>Card or bank transfer</h3>
+<h3>Card or vIBAN</h3>
 <table>
-    <tr><th></th><th>Card (<code>"funding": "split"</code>)</th><th>Bank transfer (<code>"funding": "bank_transfer"</code>)</th></tr>
+    <tr><th></th><th>Card (<code>"funding": "split"</code>)</th><th>vIBAN bank transfer (<code>"funding": "bank_transfer"</code>)</th></tr>
     <tr><td>Payer</td><td>Pays on a hosted card page (<code>payment_url</code>)</td><td>Sends a bank transfer to account details opened for this payment (<code>pay_to</code>)</td></tr>
-    <tr><td>Where the money waits</td><td>Each share in its participant's own account, locked</td><td>In the hold's own account, in Peppa's name, until released</td></tr>
+    <tr><td>Where the money waits</td><td>Each share in its participant's own account, locked</td><td>In a dedicated account opened for this payment, until released</td></tr>
     <tr><td>Participants</td><td>Payment-processor accounts (<code>acct_…</code>), onboarded by the participant</td><td>Bank details you enter (<code>bnk_…</code>)</td></tr>
-    <tr><td>Guide</td><td>This page</td><td><a href="{{ route('docs', ['page' => 'bank-transfers']) }}">Bank transfers (IBAN)</a></td></tr>
+    <tr><td>Guide</td><td>This page</td><td><a href="{{ route('docs', ['page' => 'vibans']) }}">Traceable incoming payments (vIBANs)</a></td></tr>
 </table>
 <p>Rules, milestones, disputes, refunds and the event trail work the same way for both.</p>
 
 <h2 id="participants">Participants</h2>
-<p>A participant is anyone paid from a hold. For card payments each participant has their own account with the payment processor, which holds their share locked until it is released. For bank transfers, a participant is simply a name and bank account. See <a href="{{ route('docs', ['page' => 'bank-transfers']) }}#participants">bank-transfer participants</a>.</p>
+<p>A participant is anyone paid from a hold. For card payments each participant has their own account with the payment processor, which holds their share locked until it is released. For vIBAN holds, a participant is simply a name and bank account. See <a href="{{ route('docs', ['page' => 'vibans']) }}#participants">vIBAN participants</a>.</p>
 
 <h3>Create a card participant</h3>
 <p><span class="method post">POST</span><code>/api/connected-accounts</code></p>
@@ -112,7 +112,7 @@
     <tr><td><code>payer_email</code></td><td>No</td><td>Card only: pre-fills the payment page</td></tr>
     <tr><td><code>success_url</code>, <code>cancel_url</code></td><td>Card only</td><td>Where the payer lands after paying or abandoning</td></tr>
 </table>
-<p>For a card hold the response carries a <code>payment_url</code>; send the payer there. For a bank-transfer hold it carries <code>pay_to</code>: the account details to pay to. Either way the hold starts as <code>awaiting_payment</code> and becomes <code>held</code> when the money arrives.</p>
+<p>For a card hold the response carries a <code>payment_url</code>; send the payer there. For a vIBAN hold it carries <code>pay_to</code>: the account details to pay to. Either way the hold starts as <code>awaiting_payment</code> and becomes <code>held</code> when the money arrives.</p>
 <p><strong>Idempotent.</strong> Opening the same reference again returns the existing hold with <code>200</code>, so retries are safe.</p>
 <p><strong>Refused</strong> with <code>422</code> if the split fails its checks, and <code>409</code> with a <code>blockers</code> list if a participant is missing, is not yours, or cannot take a share yet. A short payment is never accepted: the hold stays <code>awaiting_payment</code> and the event trail records what arrived.</p>
 
@@ -155,6 +155,14 @@
     <tr><td><span class="method post">POST</span><code>/api/holds/{reference}/confirm</code></td><td>Your buyer-confirmation rule</td></tr>
     <tr><td>Nothing: Peppa checks hourly</td><td>Your timer rules</td></tr>
 </table>
+<h3>Where milestones come from</h3>
+<p>Peppa does not watch carriers, inspectors or your customers itself: your platform tells Peppa when a milestone has happened. How your platform learns it is up to you, and any of these work:</p>
+<ul>
+    <li><strong>Automatically, from an upstream system</strong>: a carrier's tracking webhook saying "delivered", an inspection app recording a sign-off, or your own order system marking an order complete. Your system then calls the milestones endpoint.</li>
+    <li><strong>By a person in your product</strong>: a buyer pressing "I received it", or a carrier confirming in a portal you give them.</li>
+    <li><strong>By your team, by hand</strong>: from the hold's page in the Peppa dashboard, with one click per milestone. No integration needed.</li>
+</ul>
+<p>The event trail records who reported each milestone and when, whichever route it came by.</p>
 <p><code>confirmed_by</code> and <code>actor</code> are recorded as you send them. Peppa authenticates your platform, not the individual party, so report a confirmation only once your own system has verified who gave it.</p>
 <p><strong>What a release does:</strong> it picks the shares the rule covers and works out how much of each to release; checks every one of those participants can be paid, and if any cannot, releases nothing and lists every problem; records the release; then pays each participant. Each payment appears under <code>movements</code> on the hold with status <code>paid</code>, <code>pending</code> or <code>failed</code>. A failed payout is retried automatically every hour, with the same idempotency key, so it can never pay twice. To retry at once: <span class="method post">POST</span><code>/api/holds/{reference}/transfers/retry</code>.</p>
 
@@ -167,7 +175,7 @@
 <p>To settle a dispute partly each way, refund the agreed amount first, then resolve with <code>release</code>.</p>
 
 <h2 id="limits">Limits</h2>
-<p>Funds cannot be locked indefinitely. Every hold has a <code>release_by</code> date. For card holds it is set by the payment processor and the participants' countries: 90 days in the UK, EU and most countries, 2 years in the US, 10 days in Thailand. For bank-transfer holds it is 90 days from payment. Two days before <code>release_by</code>, a hold that is still open is settled by its <code>on_expiry</code> instruction. A disputed hold is not settled automatically: it is flagged for a decision, so resolve disputes well before the date.</p>
+<p>Funds cannot be locked indefinitely. Every hold has a <code>release_by</code> date. For card holds it is set by the payment processor and the participants' countries: 90 days in the UK, EU and most countries, 2 years in the US, 10 days in Thailand. For vIBAN holds it is 90 days from payment by default (see <a href="{{ route('docs', ['page' => 'vibans']) }}#limits">why</a>). Two days before <code>release_by</code>, a hold that is still open is settled by its <code>on_expiry</code> instruction. A disputed hold is not settled automatically: it is flagged for a decision, so resolve disputes well before the date.</p>
 
 <h2 id="events">Event types</h2>
 <p>Every hold keeps a trail of what happened, who caused it and when.</p>

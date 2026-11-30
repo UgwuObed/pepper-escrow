@@ -59,7 +59,7 @@
             </div>
         </div>
 
-        <div class="px-6 py-3 bg-gray-50 border-t text-center text-xs text-gray-400">Secured by Peppa conditional payments</div>
+        <div class="px-6 py-3 bg-gray-50 border-t text-center text-xs text-gray-400">Secured by Peppa conditional settlements</div>
     </main>
 
     @unless ($paid)

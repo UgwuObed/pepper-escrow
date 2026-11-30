@@ -50,7 +50,7 @@ class FlutterwaveGateway implements PaymentGatewayInterface
                 ],
                 'meta' => $metadata,
                 'customizations' => [
-                    'title' => 'Pepper Escrow Payment',
+                    'title' => 'Peppa Payment',
                     'description' => 'Escrow transaction ' . $reference,
                 ],
             ]);
@@ -146,7 +146,7 @@ class FlutterwaveGateway implements PaymentGatewayInterface
                 'phone_number' => $phone ?? '',
                 'firstname' => explode(' ', $customerName)[0] ?? $customerName,
                 'lastname' => explode(' ', $customerName)[1] ?? '',
-                'narration' => 'Pepper Escrow - ' . $customerName,
+                'narration' => 'Peppa - ' . $customerName,
             ]);
 
         $result = $response->json();
@@ -205,7 +205,7 @@ class FlutterwaveGateway implements PaymentGatewayInterface
                 'account_bank' => $bankAccount['bank_code'],
                 'account_number' => $bankAccount['account_number'],
                 'amount' => $amount,
-                'narration' => $reason ?: 'Pepper Escrow Payout',
+                'narration' => $reason ?: 'Peppa Payout',
                 'currency' => $bankAccount['currency'] ?? 'NGN',
                 'reference' => $reference,
                 'debit_currency' => $bankAccount['currency'] ?? 'NGN',
