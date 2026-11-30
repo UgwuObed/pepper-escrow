@@ -8,5 +8,5 @@
     <li><strong>Reason:</strong> {{ $reason ?? 'No reason provided' }}</li>
 </ul>
 <p>Please log in to the dashboard to review and process this request.</p>
-<p>Thank you for using Pepper Escrow.</p>
+<p>Thank you for using Peppa.</p>
 @endsection

@@ -55,9 +55,9 @@
 <table>
     <tr><td><strong>API Keys</strong></td><td>Your key for the API, and regenerating it</td></tr>
     <tr><td><strong>API Docs</strong></td><td>Quick-start for the API and the Postman collection, with your key filled in</td></tr>
-    <tr><td><strong>Transactions</strong>, <strong>Bank Transfer</strong></td><td>Naira escrow transactions and the virtual accounts assigned to them (see <a href="{{ route('docs', ['page' => 'escrow-api']) }}">Escrow transactions</a>)</td></tr>
+    <tr><td><strong>Transactions</strong>, <strong>Bank Transfer</strong></td><td>Naira P2P conditional payments and the virtual accounts assigned to them (see <a href="{{ route('docs', ['page' => 'p2p-nigeria']) }}">P2P conditional payments (Nigeria)</a>)</td></tr>
     <tr><td><strong>Wallets</strong>, <strong>Plans</strong>, <strong>Subscriptions</strong>, <strong>Rewards</strong>, <strong>Listing Fees</strong>, <strong>Commission Rules</strong></td><td>Optional tools for platforms: customer wallets, recurring billing, loyalty rewards and fees</td></tr>
-    <tr><td><strong>Settlements</strong>, <strong>Revenue</strong></td><td>Payouts of escrow transactions to your bank account, and your earnings</td></tr>
+    <tr><td><strong>Settlements</strong>, <strong>Revenue</strong></td><td>Payouts of released P2P payments to your bank account, and your earnings</td></tr>
     <tr><td><strong>Settings</strong>, <strong>Advanced</strong></td><td>Your profile, webhook URL and secret, payment provider, hold periods and settlement schedule</td></tr>
 </table>
 @endsection

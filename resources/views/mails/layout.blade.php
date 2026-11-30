@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - Pepper Escrow</title>
+    <title>@yield('title') - Peppa</title>
     <style>
         body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
         .container { max-width: 600px; margin: 20px auto; background: #ffffff; border-radius: 8px; overflow: hidden; }
@@ -22,7 +22,7 @@
             @yield('content')
         </div>
         <div class="footer">
-            &copy; {{ date('Y') }} Pepper Escrow. All rights reserved.
+            &copy; {{ date('Y') }} Peppa. All rights reserved.
         </div>
     </div>
 </body>

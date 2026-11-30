@@ -149,7 +149,7 @@ Route::middleware('throttle:10,1')->group(function () {
 | Public documentation — no login, so partners can share it with their users.
 */
 Route::get('/docs/{page?}', [\App\Http\Controllers\DocsController::class, 'show'])
-    ->where('page', '[a-z\-]+')
+    ->where('page', '[a-z0-9\-]+')
     ->name('docs');
 
 /*

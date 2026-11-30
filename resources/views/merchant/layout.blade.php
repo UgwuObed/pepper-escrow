@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - Pepper Escrow</title>
+    <title>@yield('title') - Peppa</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 min-h-screen">
@@ -14,7 +14,7 @@
              logout button with it. --}}
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-gray-900 text-white flex flex-col transform -translate-x-full transition-transform duration-200 lg:translate-x-0 lg:static lg:inset-auto">
             <div class="flex items-center justify-between h-16 px-6 border-b border-gray-700 shrink-0">
-                <span class="text-xl font-bold">Pepper Escrow</span>
+                <span class="text-xl font-bold">Peppa</span>
                 <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')" class="lg:hidden text-gray-400 hover:text-white">&times;</button>
             </div>
             <nav class="flex-1 overflow-y-auto px-4 py-4 space-y-1">

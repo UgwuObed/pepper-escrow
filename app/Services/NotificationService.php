@@ -141,7 +141,7 @@ class NotificationService
             'dispute.resolved' => 'Dispute Resolved',
             'settlement.completed' => 'Settlement Completed',
             'reward.earned' => 'Reward Earned',
-            default => 'Pepper Escrow Notification',
+            default => 'Peppa Notification',
         };
 
         $log = NotificationLog::create([
@@ -203,7 +203,7 @@ class NotificationService
     public function testWebhook(Merchant $merchant): ?NotificationLog
     {
         return $this->sendWebhook($merchant, 'ping', [
-            'message' => 'This is a test webhook from Pepper Escrow.',
+            'message' => 'This is a test webhook from Peppa.',
             'timestamp' => now()->toIso8601String(),
         ]);
     }

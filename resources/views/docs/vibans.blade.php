@@ -1,21 +1,21 @@
 @extends('docs.layout')
 @section('toc')
-    @foreach (['how' => 'How it works', 'participants' => 'Participants', 'open' => 'Open a hold', 'payer' => 'The payer', 'arrives' => 'When the money arrives', 'release' => 'Releasing', 'refunds' => 'Refunds', 'where' => 'Where the money is', 'example' => 'End-to-end example'] as $id => $label)
+    @foreach (['how' => 'How it works', 'participants' => 'Participants', 'open' => 'Open a hold', 'payer' => 'The payer', 'arrives' => 'When the money arrives', 'release' => 'Releasing', 'refunds' => 'Refunds', 'where' => 'Where the money is', 'limits' => 'How long money can be held', 'example' => 'End-to-end example'] as $id => $label)
         <li><a class="block px-3 py-1 text-gray-600 hover:text-gray-900" href="#{{ $id }}">{{ $label }}</a></li>
     @endforeach
 @endsection
 @section('content')
 
 <h2 id="how">How it works</h2>
-<p>Instead of everyone paying into one shared account, each hold gets <strong>its own bank account details</strong>: a UK sort code and account number, or an IBAN for euro payments. Whatever is paid into that account belongs to that hold and nothing else. That gives you:</p>
+<p>Instead of everyone paying into one shared account, each hold gets <strong>its own virtual bank account details (a vIBAN)</strong>: a UK sort code and account number, or an IBAN for euro payments. Whatever is paid into that account belongs to that hold and nothing else. That gives you:</p>
 <ul>
     <li><strong>Auditability.</strong> Every payment has its own account, so it is always clear who paid, for what and when.</li>
     <li><strong>Automatic reconciliation.</strong> Incoming money is matched to its hold the moment it lands. Nobody matches transfers by hand.</li>
 </ul>
-<p>Accounts are provided by Modulr, an FCA-authorised e-money institution. Everything else (release rules, milestones, disputes, the event trail) works exactly as described in <a href="{{ route('docs', ['page' => 'conditional-payments']) }}">Conditional payments</a>.</p>
+<p>Accounts are provided by Modulr, an FCA-authorised e-money institution. Everything else (release rules, milestones, disputes, the event trail) works exactly as described in <a href="{{ route('docs', ['page' => 'conditional-settlements']) }}">Conditional settlements</a>.</p>
 
 <h2 id="participants">Participants</h2>
-<p>A bank-transfer participant is a name and a bank account. There is no onboarding for them to complete: add them once and they are ready.</p>
+<p>A vIBAN participant is a name and a bank account. There is no onboarding for them to complete: add them once and they are ready.</p>
 <p><span class="method post">POST</span><code>/api/connected-accounts</code></p>
 <pre><code>@verbatim{
   "email": "payments@forwarder.example",
@@ -30,10 +30,10 @@
 }@endverbatim</code></pre>
 <p>For an IBAN, send <code>"bank_account": { "name": "…", "iban": "DE89 3704 0044 0532 0130 00", "bic": "COBADEFFXXX" }</code>. <code>bic</code> is optional.</p>
 <p>Bank details are checked when the participant is added (sort code and account number lengths, and the IBAN checksum), so a mistyped account is a <code>422</code> now rather than a bounced payment later. The response gives the participant an <code>account_id</code> beginning <code>bnk_</code>; use it in a hold's <code>parties</code>. Bank details are shown back masked, e.g. <code>••••5678</code>.</p>
-<div class="note">A bank-transfer hold only takes <code>bnk_</code> participants, and a card hold only takes card participants. Mixing them is refused with <code>409</code>, naming the participant.</div>
+<div class="note">A vIBAN hold only takes <code>bnk_</code> participants, and a card hold only takes card participants. Mixing them is refused with <code>409</code>, naming the participant.</div>
 
 <h2 id="open">Open a hold</h2>
-<p><span class="method post">POST</span><code>/api/holds</code> with <code>"funding": "bank_transfer"</code>. The fields are the same as a card hold (see <a href="{{ route('docs', ['page' => 'conditional-payments']) }}#holds">Holds</a>) without <code>success_url</code>, <code>cancel_url</code> or <code>payer_email</code>.</p>
+<p><span class="method post">POST</span><code>/api/holds</code> with <code>"funding": "bank_transfer"</code>. The fields are the same as a card hold (see <a href="{{ route('docs', ['page' => 'conditional-settlements']) }}#holds">Holds</a>) without <code>success_url</code>, <code>cancel_url</code> or <code>payer_email</code>.</p>
 <pre><code>@verbatim{
   "funding": "bank_transfer",
   "reference": "PO-2026-0412",
@@ -78,7 +78,7 @@
 <p>Peppa is told as soon as the transfer reaches the hold's account, typically within seconds of the bank sending it. Before treating it as paid, Peppa checks the account balance with the bank directly. Then:</p>
 <table>
     <tr><th>What arrived</th><th>What happens</th></tr>
-    <tr><td>The full amount</td><td>The hold becomes <code>held</code>, with <code>held_at</code> and <code>release_by</code> (90 days later).</td></tr>
+    <tr><td>The full amount</td><td>The hold becomes <code>held</code>, with <code>held_at</code> and <code>release_by</code> (90 days later by default; see <a href="#limits">below</a>).</td></tr>
     <tr><td>Less than the full amount</td><td>The hold stays <code>awaiting_payment</code> and the event trail records what came in. Transfers add up: when the rest arrives, it becomes <code>held</code>. <code>amount_received</code> shows the running total.</td></tr>
     <tr><td>More than the full amount</td><td>The hold becomes <code>held</code> for its amount, and the event trail records the extra so it can be returned.</td></tr>
     <tr><td>The wrong currency, or money after the hold was paid</td><td>It is not counted. The event trail records it so it can be returned.</td></tr>
@@ -86,13 +86,17 @@
 <p>The same transfer is never counted twice, even if the bank reports it more than once.</p>
 
 <h2 id="release">Releasing</h2>
-<p>Releases work exactly as for card holds: report milestones, approve, or let timers run (see <a href="{{ route('docs', ['page' => 'conditional-payments']) }}#release">Triggering a release</a>). Each released share is paid from the hold's account straight to the participant's bank account, using the details on the participant at the time of the release. A payment shows as <code>paid</code> in <code>movements</code> once the bank has accepted it; it usually lands within minutes for UK Faster Payments and SEPA Instant.</p>
+<p>Releases work exactly as for card-funded holds: report milestones, approve, or let timers run (see <a href="{{ route('docs', ['page' => 'conditional-settlements']) }}#release">Triggering a release</a>). Each released share is paid from the hold's account straight to the participant's bank account, using the details on the participant at the time of the release. A payment shows as <code>paid</code> in <code>movements</code> once the bank has accepted it; it usually lands within minutes for UK Faster Payments and SEPA Instant.</p>
 
 <h2 id="refunds">Refunds</h2>
 <p><span class="method post">POST</span><code>/api/holds/{reference}/refund</code> pays the payer back from the hold's account, to the bank account their transfer came from. The refund is taken from every share still held, in proportion to what each has left. If the bank refuses the payment, nothing is booked and the hold is unchanged, so you can simply try again.</p>
 
 <h2 id="where">Where the money is</h2>
-<p>With card holds, each share sits in its participant's own account. With bank transfers, the money sits in the hold's own account at Modulr, in Peppa's name, until it is released or refunded. Modulr keeps customer funds separate from its own money.</p>
+<p>The money sits in the dedicated account opened for the hold, at Modulr, until it is released to the participants or refunded to the payer. Nothing else is paid into or out of that account. Modulr keeps customer funds separate from its own money.</p>
+
+<h2 id="limits">How long money can be held</h2>
+<p>Every hold has a latest release date, <code>release_by</code>, so money is never locked indefinitely. For vIBAN holds it is <strong>90 days after the payment arrives</strong> by default. This matches the limit that applies to card payments in the UK and EU, so both kinds of hold behave the same. If your transactions need longer, for example long shipping times, talk to us about a different limit for your account.</p>
+<p>Two days before <code>release_by</code>, a hold that is still open is settled by its <code>on_expiry</code> instruction: refunded to the payer (the default) or paid out to every participant. A disputed hold is never settled automatically; it is flagged for a decision.</p>
 
 <h2 id="example">End-to-end example</h2>
 <pre><code># 1. Once: add a participant (repeat for each)

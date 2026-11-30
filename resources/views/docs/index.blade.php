@@ -18,9 +18,9 @@
 <h2 id="which">Which product to use</h2>
 <table>
     <tr><th>You want to…</th><th>Use</th><th>Guide</th></tr>
-    <tr><td>Hold a payment and release it to one or more parties when conditions are met (international, GBP / EUR / USD)</td><td>Conditional payments</td><td><a href="{{ route('docs', ['page' => 'conditional-payments']) }}">Conditional payments</a></td></tr>
-    <tr><td>Let a payer pay that hold by bank transfer, into an account or IBAN that belongs to that payment alone</td><td>Bank-transfer holds</td><td><a href="{{ route('docs', ['page' => 'bank-transfers']) }}">Bank transfers (IBAN)</a></td></tr>
-    <tr><td>Run naira escrow between a buyer and a seller in Nigeria, paid by card or bank transfer</td><td>Escrow transactions</td><td><a href="{{ route('docs', ['page' => 'escrow-api']) }}">Escrow transactions</a></td></tr>
+    <tr><td>Hold a payment and release it to one or more parties when conditions are met (international, GBP / EUR / USD)</td><td>Conditional settlements</td><td><a href="{{ route('docs', ['page' => 'conditional-settlements']) }}">Conditional settlements</a></td></tr>
+    <tr><td>Let a payer pay that hold by bank transfer, into an account or IBAN that belongs to that payment alone</td><td>Traceable incoming payments (vIBANs)</td><td><a href="{{ route('docs', ['page' => 'vibans']) }}">Traceable incoming payments</a></td></tr>
+    <tr><td>Hold a naira payment between a buyer and a seller in Nigeria until the seller delivers, paid by card or bank transfer</td><td>P2P conditional payments (Nigeria)</td><td><a href="{{ route('docs', ['page' => 'p2p-nigeria']) }}">P2P conditional payments</a></td></tr>
     <tr><td>Do any of this without code</td><td>Merchant dashboard</td><td><a href="{{ route('docs', ['page' => 'dashboard']) }}">Using the dashboard</a></td></tr>
 </table>
 
@@ -52,7 +52,7 @@
 </table>
 
 <h2 id="errors">Responses and errors</h2>
-<p>Conditional payments (holds, participants, rules) use this envelope:</p>
+<p>Conditional settlements and vIBANs (holds, participants, rules) use this envelope:</p>
 <pre><code>@verbatim{ "status": "success", "data": { … } }
 { "status": "error", "message": "What went wrong, in words" }@endverbatim</code></pre>
 <table>
@@ -64,9 +64,9 @@
     <tr><td><code>422</code></td><td>Validation failed. <code>message</code> names the field and the problem.</td></tr>
     <tr><td><code>500</code></td><td>Unexpected error. Safe to retry: opening a hold and every movement of money are idempotent.</td></tr>
 </table>
-<div class="note">The escrow transactions API (Nigeria) predates this and uses a different envelope: <code>ResponseStatus</code>, <code>ResponseCode</code> and <code>ResponseMessage</code>. Check <code>ResponseCode</code>, not only the HTTP status: a validation error there comes back as HTTP 200 with <code>ResponseCode: 400</code>. See <a href="{{ route('docs', ['page' => 'escrow-api']) }}">Escrow transactions</a>.</div>
+<div class="note">The P2P conditional payments API (Nigeria) predates this and uses a different envelope: <code>ResponseStatus</code>, <code>ResponseCode</code> and <code>ResponseMessage</code>. Check <code>ResponseCode</code>, not only the HTTP status: a validation error there comes back as HTTP 200 with <code>ResponseCode: 400</code>. See <a href="{{ route('docs', ['page' => 'p2p-nigeria']) }}">P2P conditional payments</a>.</div>
 
 <h2 id="testing">Testing</h2>
 <p>Every call in these docs can be tried in Postman. Signed in to the dashboard, open <em>API Docs</em> and download the Postman collection and environment; they come with your base URL and key filled in.</p>
-<p>Ask us for a test environment: it runs against the payment providers' test systems, so no real money moves and you can try every flow end to end. In a test environment, a bank-transfer hold's page in the dashboard has a <em>Simulate payer's transfer</em> button that sends the payment for you.</p>
+<p>Ask us for a test environment: it runs against the payment providers' test systems, so no real money moves and you can try every flow end to end. In a test environment, a vIBAN hold's page in the dashboard has a <em>Simulate payer's transfer</em> button that sends the payment for you.</p>
 @endsection

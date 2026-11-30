@@ -7,8 +7,8 @@
 @section('content')
 
 <h2 id="overview">Overview</h2>
-<p>Escrow transactions hold a naira payment between a buyer (the customer) and a seller (the merchant) for an agreed period, then release it to the seller or refund the buyer. The buyer pays by card, or by bank transfer into a virtual account opened for that transaction.</p>
-<p>All endpoints are under <code>{{ $base }}/api/escrow/</code> and need your API key (<code>Authorization: Bearer YOUR_API_KEY</code>). Every request also carries <code>appid</code>, your app ID shown in the dashboard. <code>referenceid</code> is your reference for the transaction and must be unique.</p>
+<p>A P2P conditional payment holds a naira payment between a buyer (the customer) and a seller (the merchant) for an agreed period, then releases it to the seller once they have delivered, or refunds the buyer. The buyer pays by card, or by bank transfer into a virtual account opened for that payment.</p>
+<p>All endpoints are under <code>{{ $base }}/api/escrow/</code> (a technical path kept so existing integrations keep working) and need your API key (<code>Authorization: Bearer YOUR_API_KEY</code>). Every request also carries <code>appid</code>, your app ID shown in the dashboard. <code>referenceid</code> is your reference for the transaction and must be unique.</p>
 
 <h2 id="responses">Responses</h2>
 <pre><code>@verbatim{ "ResponseStatus": "successful", "ResponseCode": 0, "ResponseMessage": { … } }@endverbatim</code></pre>
@@ -24,8 +24,8 @@
     <tr><td><code>customer_email</code>, <code>merchant_email</code></td><td>Yes</td><td>Buyer and seller</td></tr>
     <tr><td><code>user_email</code></td><td>Yes</td><td>Who is making the request</td></tr>
     <tr><td><code>merchant_account_number</code>, <code>merchant_bank_code</code></td><td>Yes</td><td>The seller's bank account, for release. Bank codes: <code>GET /api/escrow/BankCodes</code>.</td></tr>
-    <tr><td><code>peppfees</code></td><td>Yes</td><td>The escrow fee for this transaction</td></tr>
-    <tr><td><code>startdate</code>, <code>enddate</code></td><td>Yes</td><td>The escrow period, e.g. <code>2026-11-18</code> to <code>2026-12-02</code></td></tr>
+    <tr><td><code>peppfees</code></td><td>Yes</td><td>The fee for this payment</td></tr>
+    <tr><td><code>startdate</code>, <code>enddate</code></td><td>Yes</td><td>The period the payment is held for, e.g. <code>2026-11-18</code> to <code>2026-12-02</code></td></tr>
     <tr><td><code>callback_url</code></td><td>Yes</td><td>Where the buyer returns after paying</td></tr>
     <tr><td><code>description</code>, <code>customer_name</code>, <code>merchant_name</code>, <code>customer_phone</code>, <code>merchant_phone</code></td><td>No</td><td></td></tr>
 </table>
@@ -71,7 +71,7 @@
 <table>
     <tr><td><code>PaymentPending</code></td><td>Created for card payment; waiting for the buyer to pay</td></tr>
     <tr><td><code>PaymentFailed</code></td><td>The payment link could not be created or the payment failed</td></tr>
-    <tr><td><code>Open</code></td><td>Active: within its escrow period</td></tr>
+    <tr><td><code>Open</code></td><td>Active: within its holding period</td></tr>
     <tr><td><code>Flagged</code></td><td>Stopped, or a refund has been requested</td></tr>
     <tr><td><code>Fulfilled</code></td><td>Released to the seller</td></tr>
     <tr><td><code>Closed</code></td><td>Refunded, or an extension was declined</td></tr>

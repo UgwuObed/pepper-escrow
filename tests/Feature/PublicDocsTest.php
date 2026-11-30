@@ -20,6 +20,25 @@ class PublicDocsTest extends TestCase
         }
     }
 
+    public function test_old_page_names_redirect_to_the_new_ones(): void
+    {
+        $this->get('/docs/conditional-payments')->assertRedirect(route('docs', ['page' => 'conditional-settlements']));
+        $this->get('/docs/bank-transfers')->assertRedirect(route('docs', ['page' => 'vibans']));
+        $this->get('/docs/escrow-api')->assertRedirect(route('docs', ['page' => 'p2p-nigeria']));
+    }
+
+    public function test_the_wording_the_client_asked_for_is_used(): void
+    {
+        $this->get('/docs')
+            ->assertSee('Conditional settlements')
+            ->assertSee('Traceable incoming payments (vIBANs)')
+            ->assertSee('P2P conditional payments (Nigeria)')
+            ->assertDontSee('Escrow transactions');
+
+        $this->get('/docs/vibans')->assertDontSee("Peppa's name", false);
+        $this->get('/merchant/register')->assertSee('Join Peppa today');
+    }
+
     public function test_an_unknown_page_is_not_found(): void
     {
         $this->get('/docs/nope')->assertNotFound();
