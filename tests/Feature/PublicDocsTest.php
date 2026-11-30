@@ -20,6 +20,15 @@ class PublicDocsTest extends TestCase
         }
     }
 
+    public function test_links_are_https_behind_cloudflare(): void
+    {
+        // Cloudflare terminates TLS and forwards plain HTTP with this header.
+        $this->withHeaders(['X-Forwarded-Proto' => 'https'])
+            ->get('http://oloja.test/docs')
+            ->assertSee('https://oloja.test/merchant/register', false)
+            ->assertDontSee('http://oloja.test/merchant/register', false);
+    }
+
     public function test_an_unknown_page_is_not_found(): void
     {
         $this->get('/docs/nope')->assertNotFound();
