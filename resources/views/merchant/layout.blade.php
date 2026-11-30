@@ -21,6 +21,9 @@
                 @php
                     $nav = [
                         'merchant.dashboard' => ['Dashboard', '📊'],
+                        'merchant.holds' => ['Holds', '🔒'],
+                        'merchant.participants' => ['Participants', '👥'],
+                        'merchant.release-rules' => ['Release Rules', '⚖️'],
                         'merchant.transactions' => ['Transactions', '📋'],
                         'merchant.wallets' => ['Wallets', '💰'],
                         'merchant.virtual-accounts' => ['Bank Transfer', '🏦'],
@@ -41,7 +44,7 @@
                     ];
                 @endphp
                 @foreach ($nav as $route => $item)
-                    <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors {{ request()->routeIs($route) ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
+                    <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors {{ request()->routeIs($route, $route . '.*') ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}">
                         <span>{{ $item[1] }}</span>
                         <span>{{ $item[0] }}</span>
                     </a>

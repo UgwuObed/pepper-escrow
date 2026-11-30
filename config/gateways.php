@@ -125,5 +125,9 @@ return [
         // when it is paid. Modulr sets no limit of its own; this keeps money
         // from being locked indefinitely, as the Stripe limits do.
         'max_hold_days' => (int) env('MODULR_MAX_HOLD_DAYS', 90),
+        // Sandbox only: the test account Modulr credits with fake money. When
+        // set (and the base URL is the sandbox), a hold's page offers a
+        // "simulate the payer's transfer" button for demos.
+        'sandbox_funding_account' => env('MODULR_SANDBOX_FUNDING_ACCOUNT'),
     ],
 ];
