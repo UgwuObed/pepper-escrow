@@ -57,8 +57,13 @@ class NotificationService
 
     public function sendWebhook(Merchant $merchant, string $event, array $payload): ?NotificationLog
     {
-        $webhookUrl = $merchant->webhook_url;
-        $secret = $merchant->webhook_secret;
+        // Both the dashboard and the API save the URL and secret on the
+        // merchant's client config. The secret used to be read from the
+        // merchant, which has no such column, so every webhook went out
+        // unsigned; and a URL set through the API was never used.
+        $config = ClientConfig::where('merchant_id', $merchant->id)->first();
+        $webhookUrl = $config?->webhook_url ?: $merchant->webhook_url;
+        $secret = $config?->webhook_secret;
 
         if (!$webhookUrl) {
             return null;

@@ -146,6 +146,13 @@ Route::middleware('throttle:10,1')->group(function () {
 });
 
 /*
+| Public documentation — no login, so partners can share it with their users.
+*/
+Route::get('/docs/{page?}', [\App\Http\Controllers\DocsController::class, 'show'])
+    ->where('page', '[a-z\-]+')
+    ->name('docs');
+
+/*
 | Payer page for a bank-transfer hold — public, reachable only by the signed
 | link the merchant sends, so bank details cannot be found by guessing ids.
 */

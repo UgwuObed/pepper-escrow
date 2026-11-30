@@ -50,7 +50,11 @@
                     </a>
                 @endforeach
             </nav>
-            <div class="px-4 py-4 border-t border-gray-700 shrink-0">
+            <div class="px-4 py-4 border-t border-gray-700 shrink-0 space-y-1">
+                <a href="{{ route('docs') }}" target="_blank" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">
+                    <span>📖</span>
+                    <span>Documentation</span>
+                </a>
                 <a href="{{ route('merchant.logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-red-600 hover:text-white transition-colors">
                     <span>🚪</span>
                     <span>Logout</span>
