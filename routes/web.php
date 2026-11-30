@@ -89,6 +89,30 @@ Route::prefix('merchant')->name('merchant.')->middleware('merchant.auth')->group
 
     // Notifications
     Route::get('/notifications', [\App\Http\Controllers\Merchant\DashboardController::class, 'notifications'])->name('notifications');
+
+    // Conditional payments: holds, the participants paid from them, and the
+    // rules that release them. Same engine as the partner API.
+    Route::controller(\App\Http\Controllers\Merchant\ConditionalPaymentsController::class)->group(function () {
+        Route::get('/holds', 'holds')->name('holds');
+        Route::get('/holds/new', 'createHold')->name('holds.create');
+        Route::post('/holds', 'storeHold')->name('holds.store');
+        Route::get('/holds/{reference}', 'showHold')->name('holds.show');
+        Route::get('/holds/{reference}/status', 'holdStatus')->name('holds.status');
+        Route::post('/holds/{reference}/milestone', 'milestone')->name('holds.milestone');
+        Route::post('/holds/{reference}/approve', 'approve')->name('holds.approve');
+        Route::post('/holds/{reference}/dispute', 'dispute')->name('holds.dispute');
+        Route::post('/holds/{reference}/dispute/resolve', 'resolveDispute')->name('holds.resolve');
+        Route::post('/holds/{reference}/refund', 'refund')->name('holds.refund');
+        Route::post('/holds/{reference}/retry', 'retry')->name('holds.retry');
+        Route::post('/holds/{reference}/simulate-payment', 'simulatePayment')->name('holds.simulate');
+
+        Route::get('/participants', 'participants')->name('participants');
+        Route::post('/participants', 'storeParticipant')->name('participants.store');
+
+        Route::get('/release-rules', 'rules')->name('release-rules');
+        Route::post('/release-rules', 'storeRule')->name('release-rules.store');
+        Route::post('/release-rules/{id}/deactivate', 'deactivateRule')->name('release-rules.deactivate');
+    });
 });
 
 Route::group([
@@ -119,6 +143,15 @@ Route::middleware('throttle:10,1')->group(function () {
     Route::post('/connect/{token}', [\App\Http\Controllers\SellerOnboardingController::class, 'start'])->name('connect.submit');
     Route::get('/connect/{token}/refresh/{accountId}', [\App\Http\Controllers\SellerOnboardingController::class, 'refresh'])->name('connect.refresh');
     Route::get('/connect/{token}/done/{accountId}', [\App\Http\Controllers\SellerOnboardingController::class, 'done'])->name('connect.done');
+});
+
+/*
+| Payer page for a bank-transfer hold — public, reachable only by the signed
+| link the merchant sends, so bank details cannot be found by guessing ids.
+*/
+Route::middleware(['signed', 'throttle:60,1'])->group(function () {
+    Route::get('/pay/{hold}', [\App\Http\Controllers\PayerPageController::class, 'show'])->name('pay.show');
+    Route::get('/pay/{hold}/status', [\App\Http\Controllers\PayerPageController::class, 'status'])->name('pay.status');
 });
 
 Route::prefix('admin')->name('admin.')->middleware('admin.auth')->group(function () {
