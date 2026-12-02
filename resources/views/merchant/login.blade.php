@@ -4,7 +4,7 @@
 <div class="flex items-center justify-center min-h-screen">
     <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
         <h1 class="text-2xl font-bold mb-2 text-center">Merchant Login</h1>
-        <p class="text-gray-500 text-center mb-6">Sign in to manage your escrow integrations</p>
+        <p class="text-gray-500 text-center mb-6">Sign in to manage your integrations</p>
         @if (session('success'))
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">{{ session('success') }}</div>
         @endif

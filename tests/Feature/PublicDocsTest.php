@@ -35,6 +35,8 @@ class PublicDocsTest extends TestCase
             ->assertSee('P2P conditional payments (Nigeria)')
             ->assertDontSee('Escrow transactions');
 
+        $this->get('/docs')->assertSee('Peppa never holds your money and never moves it');
+
         $this->get('/docs/vibans')->assertDontSee("Peppa's name", false);
         $this->get('/merchant/register')->assertSee('Join Peppa today');
     }

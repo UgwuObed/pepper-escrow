@@ -2,7 +2,7 @@
 @section('title', 'Transaction Created')
 @section('content')
 <p>Dear {{ $customerName ?? 'Customer' }},</p>
-<p>A new escrow transaction has been created with the following details:</p>
+<p>A new conditional payment has been created with the following details:</p>
 <ul>
     <li><strong>Transaction Code:</strong> {{ $transcode }}</li>
     <li><strong>Amount:</strong> {{ number_format($amount, 2) }} {{ $currency ?? 'NGN' }}</li>
