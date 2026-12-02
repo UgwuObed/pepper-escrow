@@ -10,15 +10,15 @@
 <p>An integration has three parts:</p>
 <table>
     <tr><th>Part</th><th>What you set up</th></tr>
-    <tr><td>Participants</td><td>The parties who are paid: suppliers, carriers, agents, authorities. You add each one once.</td></tr>
-    <tr><td>Release rules</td><td>What releases money (a milestone, a timer, an approval), how much, and whose share. Set once; they apply to every matching hold.</td></tr>
+    <tr><td>Participants</td><td>The parties your provider pays: suppliers, carriers, agents, authorities. You add each one once.</td></tr>
+    <tr><td>Release rules</td><td>What tells your provider to release money (a milestone, a timer, an approval), how much, and whose share. Set once; they apply to every matching hold.</td></tr>
     <tr><td>Holds</td><td>One per payment: the amount, the currency, how it is split, and which participant fills each role.</td></tr>
 </table>
 <p>Money moves in three stages:</p>
 <ol>
-    <li><strong>Pay and hold.</strong> You open a hold. The payer pays, by card or into the hold's own vIBAN. The money is held and nobody can draw on it, including the participants.</li>
+    <li><strong>Pay and hold.</strong> You open a hold. The payer pays, by card or into the hold's own vIBAN. Your provider holds the money and nobody can draw on it, including the participants.</li>
     <li><strong>Condition met.</strong> Something happens that your rules care about. You report it, or for timers Peppa notices it.</li>
-    <li><strong>Release.</strong> The matching rule decides how much to release and whose shares. Each participant is paid out to their bank, and Peppa records which rule did it and why.</li>
+    <li><strong>Release.</strong> The matching rule decides how much to release and whose shares. Your provider pays each participant out to their bank, and Peppa records which rule decided it and why.</li>
 </ol>
 
 <h3>Card or vIBAN</h3>
@@ -32,7 +32,7 @@
 <p>Rules, milestones, disputes, refunds and the event trail work the same way for both.</p>
 
 <h2 id="participants">Participants</h2>
-<p>A participant is anyone paid from a hold. For card payments each participant has their own account with the payment processor, which holds their share locked until it is released. For vIBAN holds, a participant is simply a name and bank account. See <a href="{{ route('docs', ['page' => 'vibans']) }}#participants">vIBAN participants</a>.</p>
+<p>A participant is anyone your provider pays from a hold. For card payments each participant has their own account with the payment processor, which holds their share locked until it is released. For vIBAN holds, a participant is simply a name and bank account. See <a href="{{ route('docs', ['page' => 'vibans']) }}#participants">vIBAN participants</a>.</p>
 
 <h3>Create a card participant</h3>
 <p><span class="method post">POST</span><code>/api/connected-accounts</code></p>
@@ -57,10 +57,10 @@
 </table>
 
 <h2 id="rules">Release rules</h2>
-<p>A rule answers three questions: <strong>when</strong> money is released (its condition), <strong>how much</strong> (its release percentage) and <strong>whose</strong> (every participant, or the roles it names).</p>
+<p>A rule answers three questions: <strong>when</strong> your provider releases money (its condition), <strong>how much</strong> (its release percentage) and <strong>whose</strong> (every participant, or the roles it names).</p>
 <table>
     <tr><th>Field</th><th>Required</th><th>Meaning</th></tr>
-    <tr><td><code>name</code></td><td>Yes</td><td>Your label. Recorded on every release the rule makes, so make it explain the decision, e.g. "Delivery confirmed: release the shipment".</td></tr>
+    <tr><td><code>name</code></td><td>Yes</td><td>Your label. Recorded on every release the rule instructs, so make it explain the decision, e.g. "Delivery confirmed: release the shipment".</td></tr>
     <tr><td><code>condition_type</code></td><td>Yes</td><td><code>milestone</code>, <code>elapsed_days</code>, <code>manual_approval</code> or <code>buyer_confirmation</code></td></tr>
     <tr><td><code>milestone</code></td><td>For milestones</td><td>Any name up to 64 characters, e.g. <code>shipped</code>, <code>delivered</code>, <code>inspected</code></td></tr>
     <tr><td><code>confirmed_by</code></td><td>No</td><td>Only count the milestone when this party confirms it, e.g. <code>freight</code></td></tr>
@@ -72,8 +72,8 @@
 </table>
 
 <h3>Which rule fires</h3>
-<p>When an event happens, Peppa looks at your active rules for that condition, lowest priority first, and uses the first that has the same flow as the hold (or none), names this milestone, was confirmed by the named party if it requires one, and has not already released this hold. If none applies, nothing is released and the hold's event trail says why. A missing rule is never silent.</p>
-<p>A milestone rule fires once per hold: reporting the same milestone twice does not pay twice. Conditions do not combine within one rule; to require two things, release in stages.</p>
+<p>When an event happens, Peppa looks at your active rules for that condition, lowest priority first, and uses the first that has the same flow as the hold (or none), names this milestone, was confirmed by the named party if it requires one, and has not already released this hold. If none applies, your provider releases nothing and the hold's event trail says why. A missing rule is never silent.</p>
+<p>A milestone rule fires once per hold: if the same milestone is reported twice, your provider does not pay twice. Conditions do not combine within one rule; to require two things, release in stages.</p>
 
 <h3>Patterns</h3>
 <p><strong>Staged release.</strong> Pay the manufacturer on shipment and everyone else on delivery:</p>
@@ -83,7 +83,7 @@
   { "name": "Delivered: release everyone else", "condition_type": "milestone",
     "milestone": "delivered", "confirmed_by": "freight" }
 ]@endverbatim</code></pre>
-<p><strong>Timer fallback.</strong> Make sure money never waits until the latest release date:</p>
+<p><strong>Timer fallback.</strong> Make sure money held by your provider never waits beyond the latest release date:</p>
 <pre><code>@verbatim{ "name": "30 days after payment: release everything",
   "condition_type": "elapsed_days", "days": 30, "priority": 500 }@endverbatim</code></pre>
 <p><strong>Services and projects.</strong> Milestones are not only for goods: <code>design_approved</code>, <code>phase_1_signed_off</code> or <code>go_live</code>, confirmed by the client, work the same way.</p>
@@ -108,7 +108,7 @@
     <tr><td><code>split</code></td><td>Yes</td><td>How the payment is divided. See <a href="#split">the split</a>.</td></tr>
     <tr><td><code>parties</code></td><td>If the split uses roles</td><td>Role → participant <code>account_id</code></td></tr>
     <tr><td><code>flow</code></td><td>No</td><td>Selects which rules apply</td></tr>
-    <tr><td><code>on_expiry</code></td><td>No</td><td>If nothing has released it by <code>release_by</code>: <code>refund</code> (default) returns it to the payer; <code>release</code> pays every participant their remaining share</td></tr>
+    <tr><td><code>on_expiry</code></td><td>No</td><td>If nothing has released it by <code>release_by</code>: <code>refund</code> (default) returns it to the payer; <code>release</code>: your provider pays every participant their remaining share</td></tr>
     <tr><td><code>payer_email</code></td><td>No</td><td>Card only: pre-fills the payment page</td></tr>
     <tr><td><code>success_url</code>, <code>cancel_url</code></td><td>Card only</td><td>Where the payer lands after paying or abandoning</td></tr>
 </table>
@@ -164,13 +164,13 @@
 </ul>
 <p>The event trail records who reported each milestone and when, whichever route it came by.</p>
 <p><code>confirmed_by</code> and <code>actor</code> are recorded as you send them. Peppa authenticates your platform, not the individual party, so report a confirmation only once your own system has verified who gave it.</p>
-<p><strong>What a release does:</strong> it picks the shares the rule covers and works out how much of each to release; checks every one of those participants can be paid, and if any cannot, releases nothing and lists every problem; records the release; then pays each participant. Each payment appears under <code>movements</code> on the hold with status <code>paid</code>, <code>pending</code> or <code>failed</code>. A failed payout is retried automatically every hour, with the same idempotency key, so it can never pay twice. To retry at once: <span class="method post">POST</span><code>/api/holds/{reference}/transfers/retry</code>.</p>
+<p><strong>What a release does:</strong> it picks the shares the rule covers and works out how much of each to release; checks every one of those participants can be paid, and if any cannot, releases nothing and lists every problem; records the release; then your provider pays each participant. Each payment appears under <code>movements</code> on the hold with status <code>paid</code>, <code>pending</code> or <code>failed</code>. A payout your provider failed to make is retried automatically every hour, with the same idempotency key, so it can never pay twice. To retry at once: <span class="method post">POST</span><code>/api/holds/{reference}/transfers/retry</code>.</p>
 
 <h2 id="disputes">Disputes and refunds</h2>
 <table>
     <tr><td><span class="method post">POST</span><code>/api/holds/{reference}/dispute</code><br><code>{ "reason": "Container short-shipped", "actor": "importer:ap" }</code></td><td>Freezes the hold. No rule fires and no timer releases it. <code>release_by</code> does not move.</td></tr>
     <tr><td><span class="method post">POST</span><code>/api/holds/{reference}/dispute/resolve</code><br><code>{ "outcome": "resume", "actor": "ops:jane" }</code></td><td><code>release</code> pays every remaining share; <code>refund</code> returns everything still held; <code>resume</code> unfreezes it and rules apply again. 409 if the hold is not disputed.</td></tr>
-    <tr><td><span class="method post">POST</span><code>/api/holds/{reference}/refund</code><br><code>{ "amount": 4000, "reason": "40 cartons missing" }</code></td><td>Refunds part or all of what is still held, taken from every share in proportion to what each has left. Omit <code>amount</code> to refund everything. Money already paid out cannot be refunded through Peppa.</td></tr>
+    <tr><td><span class="method post">POST</span><code>/api/holds/{reference}/refund</code><br><code>{ "amount": 4000, "reason": "40 cartons missing" }</code></td><td>Refunds part or all of what is still held, taken from every share in proportion to what each has left. Omit <code>amount</code> to refund everything. Money your provider has already paid out cannot be refunded through Peppa.</td></tr>
 </table>
 <p>To settle a dispute partly each way, refund the agreed amount first, then resolve with <code>release</code>.</p>
 
@@ -198,7 +198,7 @@
 <p>Where a payment only ever goes to one party, it can be charged directly on that party's own processor account instead of split. Create the account with <code>"type": "holding"</code>, then record the payment with <code>POST /api/holds</code> sending <code>reference</code>, <code>connected_account_id</code>, <code>amount</code>, <code>currency</code> and <code>payment_intent_id</code>. The same rules apply, except rules that name <code>parties</code>, which only apply to split holds.</p>
 
 <h2 id="example">End-to-end example</h2>
-<p>An importer pays USD 100,000 for a shipment. Nothing is paid out until the freight forwarder confirms delivery.</p>
+<p>An importer pays USD 100,000 for a shipment. Your provider pays nothing out until the freight forwarder confirms delivery.</p>
 <p><strong>1. Once: create the rule</strong></p>
 <pre><code>curl -X POST "{{ $base }}/api/settlement-rules" \
   -H "Authorization: Bearer $API_KEY" -H "Content-Type: application/json" \

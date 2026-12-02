@@ -21,7 +21,7 @@
             <p class="text-3xl font-bold">{{ number_format($totals['commission'], 2) }}</p>
         </div>
         <div class="bg-white p-6 rounded-lg shadow">
-            <h2 class="text-lg font-semibold text-gray-600">Net Payout</h2>
+            <h2 class="text-lg font-semibold text-gray-600">Net payout by your provider</h2>
             <p class="text-3xl font-bold text-green-600">{{ number_format($totals['net'], 2) }}</p>
         </div>
         <div class="bg-white p-6 rounded-lg shadow">
@@ -73,7 +73,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="9" class="py-6 text-center text-gray-500">No settlements yet. Settle via API or schedule.</td></tr>
+                    <tr><td colspan="9" class="py-6 text-center text-gray-500">No settlements yet. Ask your provider to settle, via API or on a schedule.</td></tr>
                     @endforelse
                 </tbody>
             </table>

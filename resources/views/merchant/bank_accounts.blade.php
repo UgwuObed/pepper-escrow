@@ -72,7 +72,7 @@
                 </div>
             </div>
         @empty
-            <p class="text-gray-500 text-center py-6">No bank accounts added yet. Add one to receive settlements.</p>
+            <p class="text-gray-500 text-center py-6">No bank accounts added yet. Add one for your provider to pay settlements into.</p>
         @endforelse
     </div>
 @endsection

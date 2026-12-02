@@ -25,7 +25,7 @@
             <p class="text-3xl font-bold">{{ $totals['count'] }}</p>
         </div>
         <div class="bg-white p-6 rounded-lg shadow">
-            <h2 class="text-lg font-semibold text-gray-600">Settlements Paid</h2>
+            <h2 class="text-lg font-semibold text-gray-600">Settlements paid by your provider</h2>
             <p class="text-3xl font-bold text-blue-600">{{ number_format((float) ($settlementStats->total_paid ?? 0), 2) }}</p>
         </div>
     </div>

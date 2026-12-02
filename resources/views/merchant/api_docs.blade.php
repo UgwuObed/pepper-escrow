@@ -3,7 +3,7 @@
 @section('content')
 
 <h1 class="text-2xl font-bold mb-1">API Documentation</h1>
-<p class="text-gray-500 mb-6">Hold a payment in your seller's account and release it when your condition is met. Every example below uses your own key.</p>
+<p class="text-gray-500 mb-6">Have Stripe hold a payment in your seller's account and release it when your condition is met. Every example below uses your own key.</p>
 
 <div class="bg-white p-6 rounded-lg shadow mb-6">
     <h2 class="text-lg font-bold mb-3">How it works</h2>
@@ -53,7 +53,7 @@
 @if($merchant->seller_onboarding_enabled)
 <div class="bg-white p-6 rounded-lg shadow mb-6">
     <h2 class="text-lg font-bold mb-3">Your seller sign-up link</h2>
-    <p class="text-sm text-gray-700 mb-3">Send this to sellers so they can set themselves up for payouts.</p>
+    <p class="text-sm text-gray-700 mb-3">Send this to sellers so they can set themselves up to be paid by your payment provider.</p>
     <div class="flex gap-2">
         <input class="w-full px-3 py-2 border rounded font-mono text-sm bg-gray-50" readonly id="sellerUrl" value="{{ $merchant->sellerOnboardingUrl() }}">
         <button type="button" onclick="copyField('sellerUrl')" class="px-3 py-2 bg-gray-200 rounded text-sm hover:bg-gray-300">Copy</button>
@@ -72,20 +72,20 @@
   -d '{"seller_email":"seller@example.com","country":"GB"}'</code></pre>
 
     <h3 class="font-bold text-sm mb-1">2. Set a release rule</h3>
-    <p class="text-sm text-gray-600 mb-2">What releases your money. Three conditions: <code class="bg-gray-100 px-1 rounded">buyer_confirmation</code>, <code class="bg-gray-100 px-1 rounded">elapsed_days</code>, <code class="bg-gray-100 px-1 rounded">manual_approval</code>. Always have a timer, or a payment nobody confirms sits until the deadline forces it out.</p>
+    <p class="text-sm text-gray-600 mb-2">What tells Stripe to release your money. Three conditions: <code class="bg-gray-100 px-1 rounded">buyer_confirmation</code>, <code class="bg-gray-100 px-1 rounded">elapsed_days</code>, <code class="bg-gray-100 px-1 rounded">manual_approval</code>. Always have a timer, or a payment nobody confirms sits until the deadline tells Stripe to release it.</p>
     <pre class="bg-gray-900 text-gray-100 p-3 rounded text-xs overflow-x-auto mb-5"><code>curl -X POST {{ url('/api/settlement-rules') }} \
   -H "Authorization: Bearer YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"name":"Release after 7 days","condition_type":"elapsed_days","days":7}'</code></pre>
 
-    <h3 class="font-bold text-sm mb-1">3. Hold a payment</h3>
+    <h3 class="font-bold text-sm mb-1">3. Have Stripe hold a payment</h3>
     <p class="text-sm text-gray-600 mb-2">Use your own order number as the reference. Calling twice with the same one returns the existing hold, so retries are safe.</p>
     <pre class="bg-gray-900 text-gray-100 p-3 rounded text-xs overflow-x-auto mb-5"><code>curl -X POST {{ url('/api/holds') }} \
   -H "Authorization: Bearer YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"reference":"ORDER-1234","connected_account_id":"acct_...","amount":100.00,"currency":"GBP"}'</code></pre>
 
-    <h3 class="font-bold text-sm mb-1">4. Release it</h3>
+    <h3 class="font-bold text-sm mb-1">4. Tell Stripe to release it</h3>
     <p class="text-sm text-gray-600 mb-2">The buyer confirms, or someone approves. Timers need no call — they fire on their own.</p>
     <pre class="bg-gray-900 text-gray-100 p-3 rounded text-xs overflow-x-auto mb-5"><code>curl -X POST {{ url('/api/holds/ORDER-1234/confirm') }} \
   -H "Authorization: Bearer YOUR_KEY"</code></pre>
@@ -159,7 +159,7 @@
 <div class="bg-amber-50 border border-amber-200 p-5 rounded-lg mb-6">
     <h2 class="font-bold mb-2 text-amber-900">Things worth knowing before you build</h2>
     <ul class="text-sm text-amber-900 space-y-2 list-disc ml-5">
-        <li><strong>A hold has a deadline.</strong> Stripe limits how long money can sit in a seller's account — 90 days in the UK, 2 years in the US. Each hold's <code class="bg-amber-100 px-1 rounded">release_by</code> tells you its date, and the money is released automatically shortly before it whether or not your condition was met.</li>
+        <li><strong>A hold has a deadline.</strong> Stripe limits how long money can sit in a seller's account — 90 days in the UK, 2 years in the US. Each hold's <code class="bg-amber-100 px-1 rounded">release_by</code> tells you its date, and Stripe releases the money automatically shortly before it whether or not your condition was met.</li>
         <li><strong>A dispute does not pause that clock.</strong> Freezing a release does not extend the deadline, so resolve disputes well inside it.</li>
         <li><strong>Sellers get no Stripe dashboard.</strong> That is what stops them paying themselves out early. Use the dashboard endpoint to show them their balance and payouts in your own product.</li>
         <li><strong>You cannot help a seller through onboarding.</strong> Stripe owns every field — nobody can pre-fill a name or fix a typo for them. A fresh link is the only lever.</li>

@@ -12,13 +12,13 @@
 
 <h2 id="what">What Peppa does</h2>
 <p>Peppa decides who gets paid, how much, and when — based on the conditions you set. When those conditions are met, Peppa instructs your chosen payment provider to release the funds: to one party or many, all at once or in stages, in fixed amounts or percentages. Peppa never holds your money and never moves it — your provider does that, on Peppa's instruction.</p>
-<p>A buyer pays. Your provider holds the funds. Something happens that your rules care about: goods are shipped, a carrier confirms delivery, an inspector signs off, a number of days pass, or your team approves. Peppa then instructs the release and records exactly which rule released it and why.</p>
+<p>A buyer pays. Your provider holds the funds. Something happens that your rules care about: goods are shipped, a carrier confirms delivery, an inspector signs off, a number of days pass, or your team approves. Peppa then instructs your provider to release the money, and records exactly which rule decided it and why.</p>
 <p>You can use Peppa through its API, or from the merchant dashboard without writing any code.</p>
 
 <h2 id="which">Which product to use</h2>
 <table>
     <tr><th>You want to…</th><th>Use</th><th>Guide</th></tr>
-    <tr><td>Hold a payment and release it to one or more parties when conditions are met (international, GBP / EUR / USD)</td><td>Conditional settlements</td><td><a href="{{ route('docs', ['page' => 'conditional-settlements']) }}">Conditional settlements</a></td></tr>
+    <tr><td>Have your provider hold a payment and release it to one or more parties when your conditions are met (international, GBP / EUR / USD)</td><td>Conditional settlements</td><td><a href="{{ route('docs', ['page' => 'conditional-settlements']) }}">Conditional settlements</a></td></tr>
     <tr><td>Let a payer pay that hold by bank transfer, into an account or IBAN that belongs to that payment alone</td><td>Traceable incoming payments (vIBANs)</td><td><a href="{{ route('docs', ['page' => 'vibans']) }}">Traceable incoming payments</a></td></tr>
     <tr><td>Hold a naira payment between a buyer and a seller in Nigeria until the seller delivers, paid by card or bank transfer</td><td>P2P conditional payments (Nigeria)</td><td><a href="{{ route('docs', ['page' => 'p2p-nigeria']) }}">P2P conditional payments</a></td></tr>
     <tr><td>Do any of this without code</td><td>Merchant dashboard</td><td><a href="{{ route('docs', ['page' => 'dashboard']) }}">Using the dashboard</a></td></tr>
@@ -28,8 +28,8 @@
 <ol>
     <li><strong>Create a merchant account</strong> at <a href="{{ route('merchant.register') }}">{{ $base }}/merchant/register</a>.</li>
     <li><strong>Copy your API key</strong> from the dashboard: <em>API Keys</em>. Keep it secret: anyone with it can act on your account.</li>
-    <li><strong>Add your participants</strong>: the people and companies you pay out to.</li>
-    <li><strong>Create release rules</strong>: what releases money, how much, and to whom.</li>
+    <li><strong>Add your participants</strong>: the people and companies your provider pays out to on your instruction.</li>
+    <li><strong>Create release rules</strong>: what tells your provider to release money, how much, and to whom.</li>
     <li><strong>Open a hold</strong> for each payment and send the payer to pay it.</li>
     <li><strong>Report milestones</strong> as they happen. Your rules do the rest.</li>
 </ol>
