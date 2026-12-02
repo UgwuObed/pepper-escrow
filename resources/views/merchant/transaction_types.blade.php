@@ -20,7 +20,7 @@
                 <div class="mb-4 flex items-center gap-6">
                     <label class="flex items-center gap-2">
                         <input type="checkbox" name="supports_escrow" value="1" checked>
-                        <span class="text-sm">Supports Escrow</span>
+                        <span class="text-sm">Supports holding</span>
                     </label>
                     <label class="flex items-center gap-2">
                         <input type="checkbox" name="requires_fulfillment" value="1" checked>
@@ -44,7 +44,7 @@
                         <tr class="text-left text-gray-600 border-b">
                             <th class="pb-2">Name</th>
                             <th class="pb-2">Slug</th>
-                            <th class="pb-2">Escrow</th>
+                            <th class="pb-2">Holding</th>
                             <th class="pb-2">Fulfillment</th>
                             <th class="pb-2">Status</th>
                         </tr>

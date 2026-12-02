@@ -97,7 +97,8 @@ class MerchantHoldsUiTest extends TestCase
     public function test_the_sidebar_links_to_the_new_pages(): void
     {
         $this->as()->get('/merchant/holds')->assertOk()
-            ->assertSee('Holds')->assertSee('Participants')->assertSee('Release Rules');
+            ->assertSee('Holds')->assertSee('Participants')->assertSee('Release Rules')
+            ->assertSee("Payments with rules you've set, held by your provider until your conditions are met.", false);
     }
 
     public function test_a_participant_is_added_with_bank_details(): void

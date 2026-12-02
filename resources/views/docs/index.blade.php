@@ -11,8 +11,8 @@
 @section('content')
 
 <h2 id="what">What Peppa does</h2>
-<p>Peppa holds a payment until the conditions you set are met, then pays it out to everyone it is owed to. It can pay one party or many, all at once or in stages, in fixed amounts or percentages.</p>
-<p>A buyer pays. The money is held. Something happens that your rules care about: goods are shipped, a carrier confirms delivery, an inspector signs off, a number of days pass, or your team approves. Peppa then releases the money and records exactly which rule released it and why.</p>
+<p>Peppa decides who gets paid, how much, and when — based on the conditions you set. When those conditions are met, Peppa instructs your chosen payment provider to release the funds: to one party or many, all at once or in stages, in fixed amounts or percentages. Peppa never holds your money and never moves it — your provider does that, on Peppa's instruction.</p>
+<p>A buyer pays. Your provider holds the funds. Something happens that your rules care about: goods are shipped, a carrier confirms delivery, an inspector signs off, a number of days pass, or your team approves. Peppa then instructs the release and records exactly which rule released it and why.</p>
 <p>You can use Peppa through its API, or from the merchant dashboard without writing any code.</p>
 
 <h2 id="which">Which product to use</h2>

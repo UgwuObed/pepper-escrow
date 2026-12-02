@@ -5,7 +5,7 @@
     <h1 class="text-3xl font-bold mb-6">Advanced Settings</h1>
 
     <div class="bg-white p-6 rounded-lg shadow mb-8">
-        <h2 class="text-xl font-bold mb-4">Escrow & Settlement Configuration</h2>
+        <h2 class="text-xl font-bold mb-4">Holding & Settlement Configuration</h2>
         <form method="POST" action="{{ route('merchant.update-advanced-settings') }}">
             @csrf
 
@@ -42,7 +42,7 @@
             <div class="mb-4">
                 <label class="flex items-center">
                     <input type="checkbox" name="auto_release_enabled" value="1" {{ $clientConfig->auto_release_enabled ? 'checked' : '' }} class="mr-2">
-                    <span class="text-sm text-gray-700 font-bold">Auto-release escrow on fulfillment</span>
+                    <span class="text-sm text-gray-700 font-bold">Auto-release on fulfillment</span>
                 </label>
                 <p class="text-xs text-gray-500 ml-6">Funds are automatically released to the merchant when the buyer confirms fulfillment.</p>
             </div>

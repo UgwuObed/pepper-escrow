@@ -25,7 +25,7 @@
                 <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <p class="text-xl font-semibold">Payment received</p>
-            <p class="text-sm text-gray-500 mt-2">{{ $hold->currency }} {{ number_format((float) $hold->amount, 2) }} for {{ $hold->reference }}. It is held safely until the agreed conditions are met.</p>
+            <p class="text-sm text-gray-500 mt-2">{{ $hold->currency }} {{ number_format((float) $hold->amount, 2) }} for {{ $hold->reference }}. It is held by the payment provider until the agreed conditions are met.</p>
         </div>
 
         <div id="unpaid" class="{{ $paid ? 'hidden' : '' }}">

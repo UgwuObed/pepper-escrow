@@ -4,7 +4,7 @@
 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
     <div>
         <h1 class="text-2xl font-bold">Holds</h1>
-        <p class="text-sm text-gray-500">Payments held until your release rules say they can be paid out.</p>
+        <p class="text-sm text-gray-500">Payments with rules you've set, held by your provider until your conditions are met.</p>
     </div>
     <a href="{{ route('merchant.holds.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium">+ New hold</a>
 </div>
