@@ -2,7 +2,7 @@
 @section('title', 'Release Rules')
 @section('content')
 <h1 class="text-2xl font-bold">Release rules</h1>
-<p class="text-sm text-gray-500 mb-6">What releases held money, how much, and to whom. Rules apply to every hold that matches them.</p>
+<p class="text-sm text-gray-500 mb-6">What tells your provider to release money held by it, how much, and to whom. Rules apply to every hold that matches them.</p>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="bg-white p-6 rounded-lg shadow">
@@ -12,7 +12,7 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
                 <input name="name" value="{{ old('name') }}" required placeholder="e.g. Delivered: release everyone" class="w-full border rounded px-3 py-2">
-                <p class="text-xs text-gray-500 mt-1">Shown on every release this rule makes, so make it explain the decision.</p>
+                <p class="text-xs text-gray-500 mt-1">Shown on every release this rule instructs, so write it to explain the decision.</p>
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Releases when</label>
@@ -49,7 +49,7 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Only these roles <span class="text-gray-400">(optional)</span></label>
                 <input name="parties" value="{{ old('parties') }}" placeholder="manufacturer, freight" class="w-full border rounded px-3 py-2">
-                <p class="text-xs text-gray-500 mt-1">Leave empty to release every participant's share.</p>
+                <p class="text-xs text-gray-500 mt-1">Leave empty to instruct your provider to release every participant's share.</p>
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Flow <span class="text-gray-400">(optional)</span></label>
@@ -95,7 +95,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="px-6 py-12 text-center text-gray-500">No rules yet. Without one, nothing is ever released.</td></tr>
+                        <tr><td colspan="5" class="px-6 py-12 text-center text-gray-500">No rules yet. Without one, your provider never releases anything.</td></tr>
                     @endforelse
                 </tbody>
             </table>

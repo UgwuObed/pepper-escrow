@@ -1,7 +1,8 @@
 @extends('merchant.layout')
 @section('title', 'Wallets')
 @section('content')
-<h1 class="text-2xl font-bold mb-6">Wallets</h1>
+<h1 class="text-2xl font-bold">Wallets</h1>
+<p class="text-sm text-gray-500 mb-6">Balances held for you by your payment provider; Peppa only decides when they are released.</p>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         <div class="bg-white p-6 rounded-lg shadow">

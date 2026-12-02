@@ -2,7 +2,7 @@
 @section('title', 'Participants')
 @section('content')
 <h1 class="text-2xl font-bold">Participants</h1>
-<p class="text-sm text-gray-500 mb-6">The parties paid from your holds: suppliers, carriers, agents, authorities. Add each one once.</p>
+<p class="text-sm text-gray-500 mb-6">The parties your provider pays from your holds, on your rules: suppliers, carriers, agents, authorities. Add each one once.</p>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="bg-white p-6 rounded-lg shadow">
@@ -51,7 +51,7 @@
                     <input name="bic" value="{{ old('bic') }}" class="w-full border rounded px-3 py-2">
                 </div>
             </div>
-            <p class="text-xs text-gray-500">Bank details are checked now, so a payout never bounces at release.</p>
+            <p class="text-xs text-gray-500">Bank details are checked now, so your provider's payout never bounces when it releases a share.</p>
             <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">Add participant</button>
         </form>
     </div>
@@ -61,7 +61,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 text-left text-gray-600">
-                    <tr><th class="px-6 py-3">Name</th><th class="px-6 py-3">Paid to</th><th class="px-6 py-3">ID for the API</th><th class="px-6 py-3">Ready</th></tr>
+                    <tr><th class="px-6 py-3">Name</th><th class="px-6 py-3">Paid to by provider</th><th class="px-6 py-3">ID for the API</th><th class="px-6 py-3">Ready</th></tr>
                 </thead>
                 <tbody class="divide-y">
                     @forelse ($participants as $p)

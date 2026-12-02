@@ -51,7 +51,7 @@
 <div class="bg-white p-6 rounded-lg shadow mt-6">
     <h2 class="text-xl font-bold mb-1">Seller sign-up link</h2>
     <p class="text-sm text-gray-500 mb-4">
-        A page your sellers can use to set themselves up for payouts. Share it in an email or a help
+        A page your sellers can use to set themselves up to be paid by your payment provider. Share it in an email or a help
         article. Anyone with the link can start, so only switch it on when you are ready.
     </p>
 

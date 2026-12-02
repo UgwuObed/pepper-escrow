@@ -14,7 +14,7 @@
 <table>
     <tr><th>Event</th><th>Sent when</th></tr>
     <tr><td><code>payment.received</code></td><td>A buyer's payment for a P2P conditional payment (Nigeria) has been confirmed</td></tr>
-    <tr><td><code>settlement.completed</code></td><td>A settlement of your released P2P payments has been paid to your bank account</td></tr>
+    <tr><td><code>settlement.completed</code></td><td>A settlement of your released P2P payments has been paid to your bank account by your provider</td></tr>
 </table>
 <p>Each event can also send an email. Under <strong>Advanced</strong> you can switch payment, release, dispute and settlement notifications on or off.</p>
 
@@ -47,7 +47,7 @@ if (!crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(req.get('X-Pepper
 }@endverbatim</code></pre>
 
 <h2 id="holds">Holds</h2>
-<p>Holds (conditional settlements and vIBANs) do not send webhooks yet. To know when a hold has been paid or released, check it with <span class="method get">GET</span><code>/api/holds/{reference}</code>: when the payer returns to your site, on a schedule, or before acting on it. Its <code>status</code>, <code>movements</code> and event trail are always current.</p>
+<p>Holds (conditional settlements and vIBANs) do not send webhooks yet. To know when your provider has paid a hold, or released it, check it with <span class="method get">GET</span><code>/api/holds/{reference}</code>: when the payer returns to your site, on a schedule, or before acting on it. Its <code>status</code>, <code>movements</code> and event trail are always current.</p>
 
 <h2 id="testing">Testing</h2>
 <p><span class="method post">POST</span><code>/api/client/notifications/test-webhook</code> sends a test event to your URL. <span class="method get">GET</span><code>/api/client/notifications/logs</code> shows every notification sent, with the response your server gave.</p>

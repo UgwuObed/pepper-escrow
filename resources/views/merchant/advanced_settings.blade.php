@@ -11,9 +11,9 @@
 
             <div class="grid grid-cols-2 gap-4">
                 <div class="mb-4">
-                    <label class="block text-gray-700 text-sm font-bold mb-2" for="escrow_hold_days">Escrow Hold Period (days)</label>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="escrow_hold_days">Hold Period (days)</label>
                     <input class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:border-blue-300" id="escrow_hold_days" name="escrow_hold_days" type="number" min="1" max="365" value="{{ $clientConfig->escrow_hold_days }}">
-                    <p class="text-xs text-gray-500 mt-1">How long funds are held after payment before auto-release.</p>
+                    <p class="text-xs text-gray-500 mt-1">How long your provider holds funds after payment before auto-release.</p>
                 </div>
 
                 <div class="mb-4">
@@ -35,7 +35,7 @@
                 <div class="mb-4">
                     <label class="block text-gray-700 text-sm font-bold mb-2" for="min_settlement_amount">Minimum Settlement Amount</label>
                     <input class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:border-blue-300" id="min_settlement_amount" name="min_settlement_amount" type="number" step="0.01" min="0" value="{{ $clientConfig->min_settlement_amount }}">
-                    <p class="text-xs text-gray-500 mt-1">Minimum balance before settlement is triggered.</p>
+                    <p class="text-xs text-gray-500 mt-1">Minimum balance before your provider is asked to settle.</p>
                 </div>
             </div>
 
@@ -44,7 +44,7 @@
                     <input type="checkbox" name="auto_release_enabled" value="1" {{ $clientConfig->auto_release_enabled ? 'checked' : '' }} class="mr-2">
                     <span class="text-sm text-gray-700 font-bold">Auto-release on fulfillment</span>
                 </label>
-                <p class="text-xs text-gray-500 ml-6">Funds are automatically released to the merchant when the buyer confirms fulfillment.</p>
+                <p class="text-xs text-gray-500 ml-6">Your provider automatically releases funds to the merchant when the buyer confirms fulfillment.</p>
             </div>
 
             <div class="mb-6">
@@ -52,7 +52,7 @@
                     <input type="checkbox" name="require_fulfillment_confirmation" value="1" {{ $clientConfig->require_fulfillment_confirmation ? 'checked' : '' }} class="mr-2">
                     <span class="text-sm text-gray-700 font-bold">Require buyer confirmation before release</span>
                 </label>
-                <p class="text-xs text-gray-500 ml-6">Funds won't release until the buyer explicitly confirms goods/services were received.</p>
+                <p class="text-xs text-gray-500 ml-6">Your provider won't release funds until the buyer explicitly confirms goods/services were received.</p>
             </div>
 
             <button class="bg-blue-600 text-white font-bold py-2 px-6 rounded hover:bg-blue-700" type="submit">Save Settings</button>
@@ -62,12 +62,12 @@
     <div class="bg-white p-6 rounded-lg shadow">
         <h2 class="text-xl font-bold mb-4">Current Configuration</h2>
         <div class="bg-gray-50 p-4 rounded border space-y-2 text-sm">
-            <div><span class="font-semibold">Escrow Hold Days:</span> {{ $clientConfig->escrow_hold_days }}</div>
+            <div><span class="font-semibold">Hold Days:</span> {{ $clientConfig->escrow_hold_days }}</div>
             <div><span class="font-semibold">Settlement Schedule:</span> {{ ucfirst($clientConfig->settlement_schedule) }}</div>
             <div><span class="font-semibold">Min Settlement Amount:</span> {{ number_format($clientConfig->min_settlement_amount, 2) }}</div>
             <div><span class="font-semibold">Auto-release:</span> {{ $clientConfig->auto_release_enabled ? 'Enabled' : 'Disabled' }}</div>
             <div><span class="font-semibold">Require Confirmation:</span> {{ $clientConfig->require_fulfillment_confirmation ? 'Yes' : 'No' }}</div>
-            <div><span class="font-semibold">Transaction Types:</span> {{ implode(', ', $clientConfig->allowed_transaction_types ?? ['escrow']) }}</div>
+            <div><span class="font-semibold">Transaction Types:</span> {{ implode(', ', array_map(fn ($t) => $t === 'escrow' ? 'hold' : $t, $clientConfig->allowed_transaction_types ?? ['hold'])) }}</div>
         </div>
     </div>
 </div>
